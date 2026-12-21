@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Christmas Wonderland</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pine: #06251b;
+    --deep: #021009;
+    --gold: #f6cf72;
+    --red: #b51f2e;
+    --snow: #fdf8ec;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--snow);
+    text-align: center;
+    font-size: 1.25rem;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at top,
+        #10503a,
+        var(--pine) 45%,
+        var(--deep)
+    ) fixed;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: radial-gradient(circle, #0f4a35, var(--deep));
+    display: grid;
+    place-items: center;
+    transition: opacity 1s;
+}
+
+#intro.done {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-santa {
+    width: min(75vw, 55vh);
+    height: min(75vw, 55vh);
+    object-fit: contain;
+    animation: enter 4.5s forwards;
+    border-radius: 25px;
+    filter: drop-shadow(0 0 30px #f6cf72);
+}
+
+@keyframes enter {
+    0% {
+        transform: translateX(-90vw) scale(.05);
+    }
+    45% {
+        transform: translateX(0) scale(.6);
+    }
+    100% {
+        transform: scale(1.8);
+    }
+}
+
+#greet {
+    position: absolute;
+    width: 100%;
+    font: clamp(3rem, 11vw, 8rem) 'Great Vibes', cursive;
+    color: var(--gold);
+    text-shadow: 0 0 25px #ffac2f;
+    animation: greet 1.4s 2.6s forwards;
+    opacity: 0;
+}
+
+@keyframes greet {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+button {
+    font: 700 1.15rem 'Cormorant Garamond', serif;
+    cursor: pointer;
+}
+
+.btn {
+    background: linear-gradient(#ffe3a0, #d9a441);
+    color: #3b1d02;
+    border: 0;
+    border-radius: 40px;
+    padding: 12px 30px;
+    box-shadow: 0 0 20px #f6cf7288;
+}
+
+#skip {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+}
+
+.lights {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+}
+
+.lights i {
+    width: 11px;
+    height: 17px;
+    border-radius: 50%;
+    background: #ffd66b;
+    box-shadow: 0 0 14px 4px #ffbd3b;
+    animation: tw 1.2s infinite alternate;
+}
+
+.lights i:nth-child(3n) {
+    background: #ff5a5a;
+    animation-delay: .4s;
+}
+
+@keyframes tw {
+    to { opacity: .35; }
+}
+
+header {
+    padding: 40px 16px;
+}
+
+h1 {
+    font: clamp(3rem, 9vw, 6rem) 'Great Vibes', cursive;
+    color: var(--gold);
+    text-shadow: 0 0 25px #ffac2f99;
+}
+
+.header-santa {
+    width: min(250px, 65vw);
+    height: 260px;
+    object-fit: contain;
+    margin-top: 20px;
+    border-radius: 20px;
+    filter: drop-shadow(0 0 25px #f6cf7255);
+    animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+    50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 16px;
+}
+
+h2 {
+    font: 400 clamp(2.4rem, 6vw, 3.5rem) 'Great Vibes', cursive;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+/* YOUR CHRISTMAS CAKE */
+
+#cake {
+    position: relative;
+    width: min(440px, 86vw);
+    aspect-ratio: 4/3;
+    margin: 0 auto 30px;
+}
+
+.half {
+    position: absolute;
+    inset: 0;
+    transition: transform 1.2s cubic-bezier(.3,1.3,.5,1);
+    filter: drop-shadow(0 18px 14px #0008);
+}
+
+.half img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.half.l {
+    clip-path: inset(-20% 50% -20% -20%);
+}
+
+.half.r {
+    clip-path: inset(-20% -20% -20% 50%);
+}
+
+.cut .l {
+    transform: translateX(-9%) rotate(-5deg);
+}
+
+.cut .r {
+    transform: translateX(9%) rotate(5deg);
+}
+
+#knife {
+    position: absolute;
+    left: calc(50% - 3px);
+    top: -10%;
+    width: 6px;
+    height: 60%;
+    background: linear-gradient(#fff, #99a);
+    border-radius: 0 0 8px 8px;
+    opacity: 0;
+    z-index: 2;
+}
+
+#cake.cutting #knife {
+    animation: slice .6s ease-in;
+}
+
+@keyframes slice {
+    20% { opacity: 1; }
+    90% {
+        opacity: 1;
+        transform: translateY(100%);
+    }
+}
+
+/* GIFTS */
+
+
+.gifts {
+    display: flex;
+    justify-content: center;
+    gap: clamp(16px, 6vw, 60px);
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.gift {
+    background: none;
+    border: 0;
+    width: clamp(80px, 24vw, 150px);
+    aspect-ratio: 1;
+    position: relative;
+    animation: hop 2.4s infinite;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gift:nth-child(2) {
+    animation-delay: .3s;
+}
+
+.gift:nth-child(3) {
+    animation-delay: .6s;
+}
+
+/* Jumping animation */
+
+@keyframes hop {
+    0%, 70%, 100% {
+        transform: none;
+    }
+
+    78% {
+        transform: rotate(-6deg) translateY(-10px);
+    }
+
+    86% {
+        transform: rotate(6deg);
+    }
+}
+
+/* Stop animation when gift opens */
+
+.gift.open {
+    animation: none;
+    transform: scale(1.05);
+}
+
+@keyframes hop {
+    0%,70%,100% { transform: none; }
+    78% { transform: rotate(-6deg) translateY(-10px); }
+    86% { transform: rotate(6deg); }
+}
+
+.box, .lid {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 0;
+    height: 64%;
+    border-radius: 6px;
+    background:
+        linear-gradient(90deg, transparent 42%, var(--gold) 42% 58%, transparent 58%),
+        var(--c);
+}
+
+.lid {
+    left: 2%;
+    right: 2%;
+    bottom: 60%;
+    height: 18%;
+    transition: transform .6s;
+}
+
+.lid::after {
+    content: "🎀";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 60%;
+    font-size: 2rem;
+}
+
+.open .lid {
+    transform: translateY(-55px) rotate(-18deg);
+}
+
+.open {
+    animation: none;
+}
+
+dialog {
+    margin: auto;
+    width: min(360px, 90vw);
+    padding: 30px;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    background: #0b3a29;
+    color: var(--snow);
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: #000a;
+}
+
+dialog b {
+    display: block;
+    font-size: 5rem;
+}
+
+dialog p {
+    margin-bottom: 20px;
+}
+
+footer {
+    padding: 30px 16px;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .header-santa, .gift, .lights i {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<!-- CHRISTMAS INTRO -->
+
+<div id="intro">
+
+    <img
+        src="C:\Users\laksh\Downloads\Jolly Santa’s Festive Holiday Greeting.png"
+        alt="My Christmas Santa"
+        class="intro-santa"
+        onerror="this.src='https://placehold.co/400x400/0b3a29/ffffff?text=Add+Santa+Image'"
+    >
+
+    <div id="greet">Happy Christmas 🎄</div>
+
+    <button class="btn" id="skip">Skip Intro</button>
+
+</div>
+
+<div class="lights"></div>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>Christmas Wonderland</h1>
+
+    <p>
+        May your home be warm, your table full
+        and your heart light. 🎄
+    </p>
+
+    <img
+        src=""C:\Users\laksh\Downloads\Jolly Santa’s Festive Holiday Greeting.png""
+        alt="Santa Claus"
+        class="header-santa"
+        onerror="this.style.display='none'"
+    >
+
+</header>
+
+<!-- CAKE SECTION -->
+
+<section>
+
+    <h2>Our Christmas Cake 🎂</h2>
+
+    <p>A special Christmas cake made with love ❤️</p>
+
+    <div id="cake">
+
+        <div class="half l">
+            <img src="C:\Users\laksh\Downloads\cristmas.jpg" alt="My Christmas Cake">
+        </div>
+
+        <div class="half r">
+            <img src="C:\Users\laksh\Downloads\cristmas.jpg" alt="My Christmas Cake">
+        </div>
+
+        <div id="knife"></div>
+
+    </div>
+
+    <button class="btn" id="cut">Cut Cake 🎂</button>
+
+</section>
+
+<!-- GIFTS -->
+
+<section>
+
+    <h2>Open Your Gifts 🎁</h2>
+
+    <p>Tap a box to see your surprise.</p>
+
+    <div class="gifts">
+
+        <button class="gift" style="--c:#b51f2e" data-i="0">
+            <span class="box"></span>
+            <span class="lid"></span>
+        </button>
+
+        <button class="gift" style="--c:#1d7a4f" data-i="1">
+            <span class="box"></span>
+            <span class="lid"></span>
+        </button>
+
+        <button class="gift" style="--c:#284b9b" data-i="2">
+            <span class="box"></span>
+            <span class="lid"></span>
+        </button>
+
+    </div>
+
+</section>
+
+<dialog id="surprise">
+
+    <b></b>
+    <h2></h2>
+    <p></p>
+
+    <form method="dialog">
+        <button class="btn">Close</button>
+    </form>
+
+</dialog>
+
+<div class="lights"></div>
+
+<footer>
+    Merry Christmas and a joyful New Year ✨
+</footer>
+
+<script>
+
+const $ = s => document.querySelector(s);
+
+// CHRISTMAS LIGHTS
+
+document.querySelectorAll('.lights').forEach(l => {
+    l.innerHTML = '<i></i>'.repeat(
+        innerWidth < 600 ? 12 : 26
+    );
+});
+
+// INTRO
+
+const endIntro = () => {
+    $('#intro').classList.add('done');
+};
+
+setTimeout(endIntro, 6500);
+
+$('#skip').onclick = endIntro;
+
+// CAKE CUTTING
+
+$('#cut').onclick = e => {
+
+    const cake = $('#cake');
+    const btn = e.target;
+
+    if (cake.classList.contains('cut')) {
+
+        cake.classList.remove('cut', 'cutting');
+        btn.textContent = 'Cut Cake 🎂';
+
+        return;
+    }
+
+    btn.disabled = true;
+
+    cake.classList.add('cutting');
+
+    setTimeout(() => {
+
+        cake.classList.add('cut');
+
+        btn.disabled = false;
+        btn.textContent = 'Join Cake ❤️';
+
+    }, 550);
+
+};
+
+// GIFTS
+
+
+// GIFTS
+
+const surprises = [
+
+    [
+        '🧸',
+        'A Cuddly Teddy',
+        'A soft friend for warm hugs all year.'
+    ],
+
+    [
+        '🍫',
+        'A Chocolate Hamper',
+        'Sweet treats for your Christmas celebration.'
+    ],
+
+    [
+        '🌟',
+        'A Wishing Star',
+        'Close your eyes and make a beautiful Christmas wish. May all your dreams come true! Merry Christmas! ❤️'
+    ]
+
+];
+
+const gifts = document.querySelectorAll('.gift');
+const dialog = document.querySelector('#surprise');
+
+gifts.forEach(gift => {
+
+    gift.addEventListener('click', () => {
+
+        const index = Number(gift.dataset.i);
+
+        const surprise = surprises[index];
+
+        if (!surprise) return;
+
+        const [icon, title, message] = surprise;
+
+        gift.classList.add('open');
+
+        dialog.querySelector('b').textContent = icon;
+        dialog.querySelector('h2').textContent = title;
+        dialog.querySelector('p').textContent = message;
+
+        dialog.dataset.activeGift = index;
+
+        dialog.showModal();
+
+    });
+
+});
+
+// CLOSE GIFT BOX AGAIN
+
+dialog.querySelector('form').addEventListener('submit', () => {
+
+    const index = dialog.dataset.activeGift;
+
+    const gift = document.querySelector(
+        `.gift[data-i="${index}"]`
+    );
+
+    if (gift) {
+        gift.classList.remove('open');
+    }
+
+});
+
+// FALLING SNOW
+
+const c = $('#snow');
+const x = c.getContext('2d');
+
+let flakes = [];
+
+function size() {
+
+    c.width = innerWidth;
+    c.height = innerHeight;
+
+    flakes = Array.from(
+        { length: innerWidth < 600 ? 90 : 200 },
+        () => ({
+            x: Math.random() * c.width,
+            y: Math.random() * c.height,
+            r: Math.random() * 2.8 + .7,
+            p: Math.random() * 6
+        })
+    );
+
+}
+
+addEventListener('resize', size);
+size();
+
+(function fall() {
+
+    x.clearRect(0, 0, c.width, c.height);
+
+    for (const f of flakes) {
+
+        f.y += f.r * .45;
+        f.p += .015;
+        f.x += Math.sin(f.p) * .5;
+
+        if (f.y > c.height) {
+            f.y = -5;
+            f.x = Math.random() * c.width;
+        }
+
+        x.fillStyle = `rgba(255,255,255,${.35 + f.r / 6})`;
+
+        x.beginPath();
+        x.arc(f.x, f.y, f.r, 0, 7);
+        x.fill();
+
+    }
+
+    requestAnimationFrame(fall);
+
+})();
+
+</script>
+
+</body>
+</html>
