@@ -384,7 +384,7 @@ footer {
 <div id="intro">
 
     <img
-        src="https://raw.githubusercontent.com/Amrutha041506/-Happy-Christmas-Wonderland/main/santa.png"
+        src="santa.png"
         alt="My Christmas Santa"
         class="intro-santa"
         onerror="this.style.display='none'"
@@ -408,7 +408,7 @@ footer {
     </p>
 
     <img
-        src="https://raw.githubusercontent.com/Amrutha041506/-Happy-Christmas-Wonderland/main/santa.png"
+        src="santa.png"
         alt="Santa Claus"
         class="header-santa"
     >
@@ -428,14 +428,14 @@ footer {
 
         <div class="half l">
             <img
-                src="https://raw.githubusercontent.com/Amrutha041506/-Happy-Christmas-Wonderland/main/cristmas.jpg"
+                src="cristmas.jpg"
                 alt="My Christmas Cake"
             >
         </div>
 
         <div class="half r">
             <img
-                src="https://raw.githubusercontent.com/Amrutha041506/-Happy-Christmas-Wonderland/main/cristmas.jpg"
+                src="cristmas.jpg"
                 alt="My Christmas Cake"
             >
         </div>
@@ -552,40 +552,83 @@ $('#cut').onclick = e => {
 
 // GIFTS
 
+// GIFTS - 30 UNIQUE SURPRISES
+
 const surprises = [
-
+    // GIFT 1 - Cute surprises
     [
-        '🧸',
-        'A Cuddly Teddy',
-        'A soft friend for warm hugs all year.'
+        ['🧸', 'A Cuddly Teddy', 'A soft friend for warm hugs all year! ❤️'],
+        ['🌹', 'A Beautiful Rose', 'A rose to make your day beautiful!'],
+        ['🐶', 'Cute Puppy', 'Sending you little puppy love!'],
+        ['🐱', 'Cute Kitten', 'A tiny bundle of happiness!'],
+        ['🍫', 'Chocolate Hamper', 'Sweet chocolates just for you!'],
+        ['💐', 'Flower Bouquet', 'A beautiful bouquet filled with love!'],
+        ['🦋', 'Magic Butterfly', 'May your dreams fly high!'],
+        ['🎀', 'Pretty Ribbon', 'You deserve something beautiful!'],
+        ['💎', 'Precious Diamond', 'You are more precious than a diamond!'],
+        ['🐼', 'Baby Panda', 'Sending you a big panda hug!']
     ],
 
+    // GIFT 2 - Yummy surprises
     [
-        '🍫',
-        'A Chocolate Hamper',
-        'Sweet treats for your Christmas celebration.'
+        ['🎂', 'Christmas Cake', 'A delicious cake made with love!'],
+        ['🍦', 'Ice Cream Treat', 'A scoop of happiness for you!'],
+        ['🍕', 'Pizza Party', 'Enjoy a yummy pizza treat!'],
+        ['🍩', 'Sweet Donuts', 'Life is sweeter with donuts!'],
+        ['🍓', 'Strawberry Love', 'Fresh sweetness just for you!'],
+        ['🧁', 'Cute Cupcake', 'A little cupcake full of happiness!'],
+        ['🍪', 'Cookie Box', 'Freshly baked Christmas cookies!'],
+        ['🍭', 'Colourful Lollipop', 'Keep life colourful and sweet!'],
+        ['🍰', 'Sweet Dessert', 'A little dessert to brighten your day!'],
+        ['🍬', 'Candy Surprise', 'A box full of sweet happiness!']
     ],
 
+    // GIFT 3 - Special messages
     [
-        '🌟',
-        'A Wishing Star',
-        'Close your eyes and make a beautiful Christmas wish. May all your dreams come true! Merry Christmas! ❤️'
+        ['❤️', 'You Are Special', 'Never forget how wonderful you are!'],
+        ['🎄', 'Merry Christmas', 'May your Christmas be full of magic!'],
+        ['🌟', 'Shine Bright', 'Never stop believing in yourself!'],
+        ['💌', 'A Love Letter', 'Sending you lots of love and happiness!'],
+        ['🦋', 'Beautiful Soul', 'Keep spreading your beautiful energy!'],
+        ['✨', 'Dream Big', 'May all your dreams come true!'],
+        ['🎅', 'Santa Wishes', 'Santa is sending you special Christmas wishes!'],
+        ['🥰', 'Big Hug', 'A warm hug just for you!'],
+        ['🌈', 'Happy Moments', 'May every day bring you happiness!'],
+        ['💝', 'Special Surprise', 'You deserve all the beautiful things in life!']
     ]
-
 ];
 
 const gifts = document.querySelectorAll('.gift');
 const dialog = document.querySelector('#surprise');
 
+// Separate surprise lists for each gift
+let giftPools = surprises.map(() => []);
+
+// Get a random surprise without repeating
+function getUniqueSurprise(index) {
+
+    // Refill only after all 10 surprises are used
+    if (giftPools[index].length === 0) {
+
+        giftPools[index] = [...surprises[index]];
+
+    }
+
+    const randomIndex = Math.floor(
+        Math.random() * giftPools[index].length
+    );
+
+    return giftPools[index].splice(randomIndex, 1)[0];
+}
+
+// Open gift
 gifts.forEach(gift => {
 
     gift.addEventListener('click', () => {
 
         const index = Number(gift.dataset.i);
 
-        const surprise = surprises[index];
-
-        if (!surprise) return;
+        const surprise = getUniqueSurprise(index);
 
         const [icon, title, message] = surprise;
 
@@ -602,6 +645,22 @@ gifts.forEach(gift => {
     });
 
 });
+
+// Close gift and allow opening again
+dialog.querySelector('form').addEventListener('submit', () => {
+
+    const index = dialog.dataset.activeGift;
+
+    const gift = document.querySelector(
+        `.gift[data-i="${index}"]`
+    );
+
+    if (gift) {
+        gift.classList.remove('open');
+    }
+
+});
+
 
 // CLOSE GIFT BOX AGAIN
 
